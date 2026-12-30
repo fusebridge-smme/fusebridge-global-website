@@ -269,14 +269,17 @@
   updateClocks();
   setInterval(updateClocks, 30000);
 
-  // 9. Discovery Brief Form (client-side preview handler with copy summary)
+  // 9. Discovery Brief Form -> optional Google Sheets CRM webhook
+  // Paste your deployed Google Apps Script Web App /exec URL below (see lead-tracking-system/SETUP_AUTOMATION.md)
+  const CRM_WEBHOOK_URL = "";
+
   const form = document.getElementById("briefForm");
   const statusBox = document.getElementById("formStatus");
   const statusText = document.getElementById("formStatusText");
   const statusActions = document.getElementById("formStatusActions");
 
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("clientName").value.trim();
       const email = document.getElementById("clientEmail").value.trim();
@@ -292,8 +295,34 @@
         return;
       }
 
+      const payload = {
+        name,
+        email,
+        company,
+        tier,
+        message,
+        source: "Inbound Web"
+      };
+
       const summary = `Fuse Bridge Discovery Brief\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nTier: ${tier}\nGoals: ${message}`;
-      statusText.innerHTML = `<strong>Brief captured for preview!</strong> Connect this form to Formspree, Resend, or your Google Sheets CRM webhook when deploying live.`;
+
+      if (CRM_WEBHOOK_URL) {
+        statusText.textContent = "Sending your brief to Fuse Bridge...";
+        statusBox.classList.add("visible");
+        try {
+          await fetch(CRM_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          statusText.innerHTML = `<strong>Thanks, ${name}!</strong> Your brief was logged straight into our team pipeline. We will reply within one business day.`;
+        } catch (err) {
+          statusText.innerHTML = `<strong>Brief captured locally.</strong> Webhook delivery hit an error—please use the email button below so we don't miss your inquiry.`;
+        }
+      } else {
+        statusText.innerHTML = `<strong>Brief captured for preview!</strong> Paste your Apps Script <code>/exec</code> URL into <code>CRM_WEBHOOK_URL</code> in <code>app.js</code> to send submissions directly into Google Sheets.`;
+      }
 
       const copyBtn = document.createElement("button");
       copyBtn.type = "button";
