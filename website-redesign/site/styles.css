@@ -225,9 +225,9 @@ button {
   letter-spacing: -0.025em;
 }
 
-.brand-mark svg {
-  width: 24px;
-  height: 24px;
+.brand-mark img.brand-logo-img {
+  height: 28px;
+  width: auto;
   flex-shrink: 0;
 }
 
