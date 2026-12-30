@@ -94,9 +94,21 @@ a {
   text-transform: none;
 }
 
-.topbar-brand svg {
-  width: 20px;
-  height: 20px;
+.topbar-brand img.topbar-logo-img {
+  height: 24px;
+  width: auto;
+  display: block;
+}
+
+.cover-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cover-brand-row img {
+  height: 26px;
+  width: auto;
 }
 
 .topbar-actions {
