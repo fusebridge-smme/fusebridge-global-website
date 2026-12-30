@@ -993,6 +993,12 @@ button {
   color: var(--dark-muted);
 }
 
+.contact-direct-row > div,
+.contact-direct-row > span:last-child,
+.contact-direct-row > a {
+  text-align: right;
+}
+
 .email-note {
   font-size: 0.76rem;
   color: var(--dark-muted);
